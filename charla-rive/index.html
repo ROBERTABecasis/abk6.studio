@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rive desde la terminal · Robert Abecasis</title>
+<link rel="icon" href="../icon_web.png">
+<style>
+@font-face { font-family: 'Helvetica Now Bold'; src: url('../HelveticaNowDisplay-Bold.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Helvetica Now Medium'; src: url('../HelveticaNowDisplay-Medium.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'PP NeueBit'; src: url('../PPNeueBit-Bold.woff2') format('woff2'); font-display: block; }
+
+/* ---------- deck styles (from the Slides deck) ---------- */
+:root {
+  --cream: #F5F4E5;
+  --paper: #FBFAF2;
+  --ink: #1C140A;
+  --ink-soft: #4A3F33;
+  --black: #110D08;
+  --orange: #E45515;
+  --orange-ink: #C8460E;
+  --orange-light: #F27A43;
+  --green: #3C6347;
+  --gold: #E6C35E;
+  --muted-dark: #CFCAB5;
+  --light: #F5F4E5;
+  --bold: 'Helvetica Now Bold', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Helvetica Now Medium', 'Helvetica Neue', Arial, sans-serif;
+  --pixel: 'PP NeueBit', 'Courier New', monospace;
+}
+body { font-family: var(--text); color: var(--ink); }
+section { padding: 128px; background: var(--cream); color: var(--ink); font-family: var(--text); box-sizing: border-box; letter-spacing: 0.5px; }
+
+.bg-dark { background: var(--black); color: var(--cream); }
+.bg-green { background: var(--green); color: var(--cream); }
+.bg-orange { background: var(--orange); color: var(--ink); }
+
+/* Headings: Helvetica Now Bold + one word in pixel orange, like the site and the CV */
+.ttl { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 28px; row-gap: 0; }
+.title { font-family: var(--bold); font-size: 100px; line-height: 1; letter-spacing: -3.5px; font-weight: 400; }
+.pxw { font-family: var(--pixel); font-size: 140px; line-height: 0.75; letter-spacing: 0; font-weight: 400; color: var(--orange); }
+.bg-dark .pxw { color: var(--orange-light); }
+.bg-green .pxw { color: var(--gold); }
+.bg-orange .pxw { color: var(--cream); }
+
+/* Pixel label, like the active item in the site menu */
+.eyebrow { align-self: flex-start; font-family: var(--pixel); font-size: 40px; line-height: 1; letter-spacing: 1px; background: var(--ink); color: var(--cream); padding: 4px 16px 8px; }
+.bg-dark .eyebrow { background: var(--cream); color: var(--ink); }
+.bg-green .eyebrow { background: var(--gold); color: var(--ink); }
+
+.lead { font-family: var(--text); font-size: 34px; line-height: 1.3; color: var(--ink-soft); }
+.bg-dark .lead, .bg-green .lead { color: var(--muted-dark); }
+.bg-orange .lead { color: var(--ink); }
+.points { font-size: 30px; line-height: 1.35; color: var(--ink-soft); padding-left: 36px; display: flex; flex-direction: column; gap: 10px; }
+.bg-dark .points, .bg-green .points { color: var(--muted-dark); }
+.tags { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.tag { font-family: var(--text); font-size: 24px; padding: 6px 18px; border: 2.5px solid var(--ink); background: var(--paper); color: var(--ink); }
+.bg-dark .tag, .bg-green .tag { border-color: var(--cream); background: transparent; color: var(--cream); }
+
+/* Shared work slide: copy left, media right */
+.work { display: flex; flex-direction: row; align-items: center; gap: 96px; height: 824px; }
+.copy { width: 720px; display: flex; flex-direction: column; gap: 32px; }
+.media { flex: 1; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 48px; height: 824px; }
+.phone { object-fit: cover; border: 4px solid var(--ink); border-radius: 40px; background: var(--paper); }
+.bg-dark .phone, .bg-green .phone { border-color: var(--cream); }
+.frame { border: 4px solid var(--ink); background: var(--paper); }
+.bg-dark .frame, .bg-green .frame { border-color: var(--cream); }
+.cap { font-family: var(--pixel); font-size: 34px; line-height: 1; text-align: center; color: var(--ink); }
+.bg-dark .cap, .bg-green .cap { color: var(--cream); }
+.stack { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+/* Button-like link, black box with pixel arrow feel */
+.btn { font-family: var(--bold); font-size: 28px; text-align: center; background: var(--ink); color: var(--cream); padding: 16px 0; border: 3px solid var(--ink); }
+.btn a { color: var(--cream); }
+
+/* Cover */
+.cover-copy { position: absolute; left: 128px; top: 88px; width: 1100px; display: flex; flex-direction: column; gap: 28px; }
+.cover-title { font-family: var(--bold); font-size: 168px; line-height: 0.95; letter-spacing: -6px; font-weight: 400; }
+.cover-px { font-family: var(--pixel); font-size: 236px; line-height: 0.7; letter-spacing: 0; color: var(--orange); }
+.cover-sub { font-size: 40px; line-height: 1.25; color: var(--ink-soft); width: 900px; }
+.cover-by { font-family: var(--pixel); font-size: 44px; line-height: 1; color: var(--orange-ink); }
+
+/* Speech bubble from the Infinite Stairs carousel */
+.bubble { position: absolute; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 4px solid #000; border-radius: 50px; background: #FFFFFF; font-family: var(--bold); font-size: 58px; line-height: 1; letter-spacing: -1px; color: var(--ink); }
+
+/* Close */
+.close-wrap { display: flex; flex-direction: column; justify-content: space-between; height: 824px; }
+.how { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.how-card { border-top: 4px solid var(--orange); padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.how-card h3 { font-family: var(--pixel); font-size: 48px; line-height: 1; font-weight: 400; color: var(--ink); }
+.how-card p { font-size: 28px; line-height: 1.35; color: var(--ink-soft); }
+
+/* Motion: text appears at once, media fades in softly */
+.rise { }
+@keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+.pop { animation: fadein 400ms ease-out both; animation-delay: 80ms; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.tilt { transform: rotate(10deg); }
+.pop-tilt { animation: fadein 400ms ease-out both; animation-delay: 80ms; }
+
+
+/* Carousel: each click brings the next illustration (fragments) */
+.carousel { position: relative; width: 600px; height: 672px; }
+.carousel .cslide { position: absolute; left: 0; top: 0; width: 600px; display: flex; flex-direction: column; align-items: center; }
+.carousel .cslide img { width: 600px; height: 600px; border: 4px solid var(--ink); object-fit: cover; background: var(--paper); box-sizing: border-box; }
+.carousel .cname { font-family: var(--pixel); font-size: 40px; line-height: 1; color: var(--cream); background: var(--ink); width: 600px; text-align: center; padding: 10px 0 16px; box-sizing: border-box; }
+.carousel .cslide.fragment { opacity: 0; }
+.carousel .cslide.fragment.visible { opacity: 1; animation: fadein 300ms ease-out both; }
+
+.cthumbs { display: flex; flex-direction: row; gap: 10px; }
+.cthumbs img { width: 72px; height: 72px; border: 3px solid var(--ink); object-fit: cover; }
+.cthumbs img.fragment { opacity: 0.3; }
+.cthumbs img.fragment.visible { opacity: 1; }
+
+/* Charla: flujo CLI */
+.flow { display: flex; flex-direction: row; align-items: stretch; gap: 0; }
+.step { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 28px 28px 32px; border: 4px solid var(--ink); background: var(--paper); }
+.step + .step { border-left: none; }
+.step .n { font-family: var(--pixel); font-size: 40px; line-height: 1; color: var(--orange); }
+.step .w { font-family: var(--bold); font-size: 44px; line-height: 1.05; letter-spacing: -1px; color: var(--ink); }
+.step .d { font-size: 26px; line-height: 1.3; color: var(--ink-soft); }
+.step.hi { background: var(--ink); }
+.step.hi .w { color: var(--cream); }
+.step.hi .d { color: var(--muted-dark); }
+.step.hi .n { color: var(--orange-light); }
+
+/* Placeholders for media still to drop in */
+.ph { border: 4px dashed var(--muted-dark); background: transparent; }
+
+/* Big number */
+.bignum { font-family: var(--pixel); font-size: 300px; line-height: 0.7; color: var(--orange-light); }
+
+/* Split: IA / yo */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.half { display: flex; flex-direction: column; gap: 12px; border-top: 4px solid var(--cream); padding-top: 24px; }
+.half h3 { font-family: var(--pixel); font-size: 48px; line-height: 1; font-weight: 400; color: var(--orange-light); }
+.half p { font-size: 28px; line-height: 1.35; color: var(--muted-dark); }
+
+/* Wide recording */
+.wide { object-fit: contain; border: 4px solid var(--cream); background: var(--black); }
+
+
+/* ---------- player ---------- */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { font-family: 'Helvetica Now Medium', 'Helvetica Neue', Arial, sans-serif; }
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; }
+.slide.active { display: block; }
+.slide * { box-sizing: border-box; }
+.slide p, .slide h1, .slide h2, .slide h3, .slide ul, .slide ol { margin: 0; }
+.slide img, .slide video { display: block; }
+.slide a { text-decoration: none; }
+.slide video::-webkit-media-controls-panel { background-image: linear-gradient(transparent, rgba(0,0,0,.55)); }
+
+#ui { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+  color: #F5F4E5; font: 15px/1 'Helvetica Now Medium', Arial, sans-serif; background: linear-gradient(transparent, rgba(0,0,0,.6));
+  opacity: 0; transition: opacity .25s; z-index: 10; }
+body.ui-on #ui { opacity: 1; }
+#ui button { all: unset; cursor: pointer; padding: 8px 12px; border: 1.5px solid rgba(245,244,229,.5); border-radius: 6px; }
+#ui button:hover, #ui button:focus-visible { background: rgba(245,244,229,.15); }
+#ui button[aria-pressed="true"] { background: #E45515; border-color: #E45515; }
+#count { font-family: 'PP NeueBit', monospace; font-size: 24px; min-width: 70px; }
+#ui .sp { flex: 1; }
+
+#auto-bar { position: fixed; left: 0; bottom: 0; height: 5px; width: 0; background: #E45515; z-index: 11; }
+
+#notes { position: fixed; left: 0; right: 0; bottom: 56px; max-height: 34vh; overflow: auto; padding: 18px 24px;
+  background: rgba(17,13,8,.92); color: #F5F4E5; font: 22px/1.4 'Helvetica Now Medium', Arial, sans-serif; display: none; z-index: 9; }
+body.notes-on #notes { display: block; }
+#notes .meta { font-family: 'PP NeueBit', monospace; font-size: 26px; color: #F27A43; margin-bottom: 8px; display: flex; gap: 24px; }
+
+#help { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.75); z-index: 20; }
+body.help-on #help { display: flex; }
+#help div { background: #F5F4E5; color: #1C140A; padding: 32px 40px; max-width: 640px; font: 18px/1.6 'Helvetica Now Medium', Arial, sans-serif; }
+#help h2 { font-family: 'Helvetica Now Bold', Arial, sans-serif; font-weight: 400; margin: 0 0 12px; font-size: 32px; }
+#help kbd { font-family: 'PP NeueBit', monospace; font-size: 22px; background: #1C140A; color: #F5F4E5; padding: 0 8px 2px; margin-right: 6px; }
+#help table { border-collapse: collapse; }
+#help td { padding: 3px 16px 3px 0; vertical-align: top; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section id="s-cover" data-n="1" class="slide ">
+<div class="cover-copy">
+<img class="rise" style="--i:0; width:154px; height:110px; object-fit:contain; align-self:flex-start" src="media/logo-abk6.png" alt="Logo ABK6">
+<p class="eyebrow rise" style="--i:1">Charla · 5 min</p>
+<div class="rise" style="--i:2; display:flex; flex-direction:column; gap:8px">
+<h1 class="cover-title">Rive desde</h1>
+<p class="cover-px">la terminal</p>
+</div>
+<p class="cover-sub rise" style="--i:3">Qué es la CLI, cómo la uso y qué hace Rive dentro de una app de verdad.</p>
+<p class="cover-by rise" style="--i:4">Robert Abecasis · ABK6</p>
+</div>
+<div class="tilt pop-tilt" style="--i:4; position:absolute; left:1250px; top:300px; width:520px; height:464px">
+<img style="width:520px; height:464px; object-fit:contain" src="media/cara.png" alt="Cara de Robert dibujada a mano">
+</div>
+<div class="pop" style="--i:6; position:absolute; left:1200px; top:200px; width:210px; height:104px">
+<p class="bubble" style="left:0; top:0; width:210px; height:104px">hola!</p>
+</div>
+
+</section>
+<section id="s-cli" data-n="2" class="slide ">
+<div style="display:flex; flex-direction:column; gap:40px; height:824px; justify-content:center">
+<p class="eyebrow rise" style="--i:0">Rive CLI</p>
+<div class="ttl rise" style="--i:1"><h2 class="title">La escena como texto:</h2><p class="pxw">RML</p></div>
+<div class="flow pop" style="--i:3">
+<div class="step"><p class="n">01</p><p class="w">Tú</p><p class="d">Describes lo que quieres</p></div>
+<div class="step"><p class="n">02</p><p class="w">Agente</p><p class="d">Escribe la escena en RML</p></div>
+<div class="step"><p class="n">03</p><p class="w">Preview</p><p class="d">Se actualiza en vivo mientras trabaja</p></div>
+<div class="step hi"><p class="n">04</p><p class="w">Editor</p><p class="d">rive push / rive pull, ida y vuelta</p></div>
+</div>
+</div>
+
+</section>
+<section id="s-stairs" data-n="3" class="slide ">
+<div class="work">
+<div class="copy">
+<p class="eyebrow rise" style="--i:0">Infinite Stairs</p>
+<div class="ttl rise" style="--i:1"><h2 class="title">Un juego en</h2><p class="pxw">una semana</p></div>
+<p class="lead rise" style="--i:2">Reto de Halloween de Rive x Contra. Solo las tardes, después del trabajo.</p>
+</div>
+<div class="media">
+<div class="stack pop" style="--i:2">
+<video class="frame" style="width:680px; height:680px; object-fit:cover" poster="../new%20website/infinite-stairs/gameplay.jpg" aria-label="Gameplay de Infinite Stairs: el héroe encapuchado sube la torre en espiral dentro del marco dibujado a mano" src="../new%20website/infinite-stairs/gameplay.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">infinite-stairs-game.vercel.app</p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="s-reparto" data-n="4" class="slide bg-dark">
+<div class="work">
+<div class="copy" style="width:640px">
+<p class="eyebrow rise" style="--i:0">Infinite Stairs</p>
+<p class="bignum rise" style="--i:1">34</p>
+<h2 class="title rise" style="--i:2; font-size:80px; letter-spacing:-2.5px">versiones en una semana</h2>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:40px">
+<video class="frame pop" style="--i:2; width:520px; height:520px; object-fit:cover" poster="../new%20website/infinite-stairs/iterations.jpg" aria-label="El juego cambiando versión a versión, seis cortes en tiempo real" src="../new%20website/infinite-stairs/iterations.mp4" playsinline loop preload="auto" controls muted></video>
+<div class="split rise" style="--i:4">
+<div class="half"><h3>La IA, en las mates</h3><p>Motor del juego, código y la geometría de la torre.</p></div>
+<div class="half"><h3>Yo, en la mano</h3><p>Dibujo con los pinceles de Rive, rig, animación, tipografía.</p></div>
+</div>
+</div>
+</div>
+
+</section>
+<section id="s-proceso" data-n="5" class="slide ">
+<div style="display:flex; flex-direction:column; gap:56px; height:824px; justify-content:center">
+<div class="rise" style="--i:0; display:flex; flex-direction:column; gap:28px">
+<p class="eyebrow">Infinite Stairs · el flujo</p>
+<div class="ttl"><h2 class="title">Del dibujo</h2><p class="pxw">al juego</p></div>
+</div>
+<div style="display:flex; flex-direction:row; justify-content:space-between">
+<div class="stack pop" style="--i:1">
+<video class="frame" style="width:380px; height:300px; object-fit:cover" poster="../new%20website/infinite-stairs/procreate.jpg" aria-label="Bocetos apareciendo página a página en Procreate" src="../new%20website/infinite-stairs/procreate.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">01 · Procreate</p>
+</div>
+<div class="stack pop" style="--i:2">
+<video class="frame" style="width:380px; height:300px; object-fit:cover" poster="../new%20website/infinite-stairs/3d-tower.jpg" aria-label="La torre en espiral entera en el viewport de Blender" src="../new%20website/infinite-stairs/3d-tower.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">02 · Blender</p>
+</div>
+<div class="stack pop" style="--i:3">
+<video class="frame" style="width:380px; height:300px; object-fit:cover" poster="../new%20website/infinite-stairs/tracing.jpg" aria-label="La capa, el goblin, el murciélago y el esqueleto trazados con pinceles en el editor de Rive" src="../new%20website/infinite-stairs/tracing.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">03 · Trazo en Rive</p>
+</div>
+<div class="stack pop" style="--i:4">
+<video class="frame" style="width:380px; height:300px; object-fit:cover" poster="../new%20website/infinite-stairs/rigging.jpg" aria-label="Huesos en la capa, las piernas, el brazo y la cabeza del héroe en Rive" src="../new%20website/infinite-stairs/rigging.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">04 · Rig</p>
+</div>
+</div>
+<p class="lead rise" style="--i:5; width:1400px">Entre medias, la CLI construye el juego desde código: <b>rive push</b> al editor para dibujar, <b>rive pull</b> de vuelta.</p>
+</div>
+
+</section>
+<section id="s-boosters" data-n="6" class="slide ">
+<div class="work">
+<div class="copy" style="width:1016px">
+<p class="eyebrow rise" style="--i:0">Rive en la app · 1 · Boosters</p>
+<div class="ttl rise" style="--i:1"><h2 class="title">Data</h2><p class="pxw">binding</p></div>
+<p class="lead rise" style="--i:2">Una sola animación para todos los boosters. La app no anima: solo le pasa los datos.</p>
+<video class="frame pop" style="--i:3; width:800px; height:442px; object-fit:contain; background:var(--black)" poster="media/booster-editor.jpg" aria-label="En el editor de Rive: 1, se cambia de instancia del view model y la zapatilla cambia de color y texto; 2, la animación está hecha con un script y su punto final es un dato que se mueve con data binding" src="media/booster-editor.mp4" playsinline loop preload="auto" controls muted></video>
+</div>
+<div class="media" style="gap:32px">
+<div class="stack pop" style="--i:2">
+<video class="phone" style="width:260px; height:563px" poster="media/booster-compra.jpg" aria-label="Comprando un booster x2: la zapatilla llega y vuela a Mis objetos" src="media/booster-compra.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">Compra</p>
+</div>
+<div class="stack pop" style="--i:3">
+<video class="phone" style="width:260px; height:563px" poster="media/booster-activar.jpg" aria-label="Activando el booster: rayo, la zapatilla cruza y empieza el temporizador de 24 horas" src="media/booster-activar.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">Activar</p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="s-skip" data-n="7" class="slide bg-green">
+<div class="work">
+<div class="copy" style="width:600px">
+<p class="eyebrow rise" style="--i:0">Rive en la app · 2 · Saltar retos</p>
+<div class="ttl rise" style="--i:1"><h2 class="title">Eventos</h2><p class="pxw">de Rive</p></div>
+<p class="lead rise" style="--i:2">Rive avisa a la app en el frame exacto, y la app responde.</p>
+<div class="rise" style="--i:4; display:flex; flex-direction:row; align-items:center; gap:20px">
+<video class="frame" style="width:320px; height:163px; object-fit:cover" poster="media/skip-barra.jpg" aria-label="Un mini tren recorre la barra de la misión de Tokio de 3/5 a 4/5" src="media/skip-barra.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap" style="width:220px; text-align:left">Barra de misión</p>
+</div>
+</div>
+<div class="media" style="gap:40px">
+<div class="stack pop" style="--i:2">
+<video class="phone" style="width:302px; height:600px" poster="media/skip-activar.jpg" aria-label="Saltando un reto: pasa el tren y el reto queda reclamado" src="media/skip-activar.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">Activar</p>
+</div>
+<div class="stack pop" style="--i:3">
+<video class="phone" style="width:302px; height:600px" poster="media/skip-compra.jpg" aria-label="Comprando un salto: el tren llega con él en el slide de éxito" src="media/skip-compra.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">Compra</p>
+</div>
+<div class="stack pop" style="--i:4">
+<video class="phone" style="width:277px; height:600px" poster="media/skip-avion.jpg" aria-label="Coger un avión: las nubes tapan la pantalla y aparece la siguiente misión, el desierto del Gobi" src="media/skip-avion.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">Avión</p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="s-gold" data-n="8" class="slide bg-dark">
+<div class="work">
+<div class="copy" style="width:660px">
+<p class="eyebrow rise" style="--i:0">Rive en la app · 3 · Gold</p>
+<div class="ttl rise" style="--i:1"><h2 class="title">Scripts</h2><p class="pxw" style="color:var(--gold)">y shaders</p></div>
+<p class="lead rise" style="--i:2">Luau y WGSL dentro de Rive, escritos por el agente con la CLI. Así se hizo la corona de Gold.</p>
+</div>
+<div class="media" style="gap:40px">
+<div class="stack pop" style="--i:2">
+<video class="frame" style="width:366px; height:650px; object-fit:cover; border-color:var(--gold)" poster="media/gold-movil.jpg" aria-label="En un iPhone de verdad: el dedo toca la corona, se vuelve dorada y aparece You're Gold con los beneficios" src="media/gold-movil.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">En el móvil</p>
+</div>
+<div class="stack pop" style="--i:3">
+<video class="phone" style="width:300px; height:650px; border-color:var(--gold)" poster="media/gold-sonido.jpg" aria-label="Desbloqueo de la corona Gold con la corona en 3D y los beneficios" src="media/gold-sonido.mp4" playsinline loop preload="auto" controls data-sound="on"></video>
+<p class="cap">Con sonido</p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="s-corona3d" data-n="9" class="slide bg-dark">
+<div class="work">
+<div class="copy" style="width:600px">
+<p class="eyebrow rise" style="--i:0">Gold · el 3D</p>
+<div class="ttl rise" style="--i:1"><h2 class="title">De 2D</h2><p class="pxw" style="color:var(--gold)">a 3D</p></div>
+<p class="lead rise" style="--i:2">La corona en 3D salió de una imagen 2D y un vídeo de Veo 3. Con un solo prompt.</p>
+<div class="flow rise" style="--i:3; flex-direction:column">
+<div class="step" style="flex-direction:row; align-items:baseline; gap:24px; padding:18px 24px"><p class="n">01</p><p class="d" style="color:var(--ink)">Una imagen 2D de la corona</p></div>
+<div class="step" style="flex-direction:row; align-items:baseline; gap:24px; padding:18px 24px; border-left:4px solid var(--ink); border-top:none"><p class="n">02</p><p class="d" style="color:var(--ink)">Veo 3 de Google la hace girar, un solo prompt</p></div>
+<div class="step hi" style="flex-direction:row; align-items:baseline; gap:24px; padding:18px 24px; border-left:4px solid var(--ink); border-top:none"><p class="n">03</p><p class="d">Del vídeo, el modelo 3D que acaba en Rive</p></div>
+</div>
+</div>
+<div class="media" style="gap:20px">
+<div class="stack pop" style="--i:2">
+<img class="frame" style="width:240px; height:240px; object-fit:contain; border-color:var(--cream)" src="media/corona-2d.png" alt="La corona dibujada en 2D, dorada con contorno negro">
+<p class="cap">2D</p>
+</div>
+<p class="pxw pop" style="--i:3; font-size:72px; color:var(--gold)">→</p>
+<div class="stack pop" style="--i:4">
+<video class="frame" style="width:270px; height:270px; object-fit:cover; border-color:var(--cream)" poster="media/corona-veo3.jpg" aria-label="Vídeo generado con Veo 3: la corona 2D girando sobre sí misma" src="media/corona-veo3.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">Veo 3</p>
+</div>
+<p class="pxw pop" style="--i:5; font-size:72px; color:var(--gold)">→</p>
+<div class="stack pop" style="--i:6">
+<video class="frame" style="width:300px; height:310px; object-fit:cover; border-color:var(--gold)" poster="media/corona-3d.jpg" aria-label="El modelo 3D de la corona en Blender: de malla de alambre a dorado" src="media/corona-3d.mp4" playsinline loop preload="auto" controls muted></video>
+<p class="cap">3D</p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="s-synth" data-n="10" class="slide bg-dark">
+<div style="display:flex; flex-direction:column; gap:40px; height:824px; justify-content:center; align-items:center">
+<div style="width:1300px; display:flex; flex-direction:row; justify-content:space-between; align-items:flex-end">
+<div class="rise" style="--i:0; display:flex; flex-direction:column; gap:20px">
+<p class="eyebrow">Gold · sonido</p>
+<div class="ttl"><h2 class="title">Mi propio</h2><p class="pxw" style="color:var(--gold)">synth</p></div>
+</div>
+<p class="lead rise" style="--i:1; width:560px">También lo hizo el agente: un sinte a medida para la música y los SFX de la corona.</p>
+</div>
+<video class="wide pop" poster="media/synth.jpg" aria-label="SFX Synth: la timeline de Gold sonando junto a la animación de la corona, y luego editando el pad y los instrumentos" style="--i:2;width:1300px;height:626px;border:4px solid #141413" src="media/synth.mp4" playsinline loop preload="auto" controls muted></video>
+</div>
+
+</section>
+<section id="s-close" data-n="11" class="slide bg-orange">
+<div style="display:flex; flex-direction:column; justify-content:center; gap:40px; height:824px">
+<div class="rise" style="--i:0; display:flex; flex-direction:column; gap:8px">
+<h2 class="cover-title">¡Gracias!</h2>
+<p class="cover-px" style="color:var(--cream)">Hablemos</p>
+</div>
+<p class="cover-by rise" style="--i:1; color:var(--ink)">robert@abk6.studio</p>
+<div style="display:flex; flex-direction:row; gap:24px">
+<a class="rise" href="https://abk6.studio" style="--i:2; width:520px; display:flex; flex-direction:column; gap:12px; padding:32px; border:4px solid var(--ink); background:var(--ink); color:var(--cream); text-decoration:none">
+<span style="font-family:var(--pixel); font-size:44px; line-height:1; color:var(--orange-light)">Web</span>
+<span style="font-family:var(--bold); font-size:56px; line-height:1; letter-spacing:-2px">abk6.studio ↗</span>
+</a>
+<a class="rise" href="https://www.instagram.com/abk6.studio/" style="--i:3; width:520px; display:flex; flex-direction:column; gap:12px; padding:32px; border:4px solid var(--ink); background:var(--cream); color:var(--ink); text-decoration:none">
+<span style="font-family:var(--pixel); font-size:44px; line-height:1; color:var(--orange-ink)">Instagram</span>
+<span style="font-family:var(--bold); font-size:56px; line-height:1; letter-spacing:-2px">@abk6.studio ↗</span>
+</a>
+</div>
+<a class="rise" href="https://infinite-stairs-game.vercel.app" style="--i:4; width:1064px; display:flex; flex-direction:row; align-items:baseline; gap:28px; padding:28px 32px; border:4px solid var(--ink); background:var(--cream); color:var(--ink); text-decoration:none">
+<span style="font-family:var(--pixel); font-size:44px; line-height:1; color:var(--orange-ink)">Juega</span>
+<span style="font-family:var(--bold); font-size:48px; line-height:1; letter-spacing:-1.5px">infinite-stairs-game.vercel.app ↗</span>
+</a>
+</div>
+<img class="pop" style="--i:4; position:absolute; left:1530px; top:120px; width:262px; height:187px; object-fit:contain" src="media/logo-abk6.png" alt="Logo ABK6">
+
+</section>
+</div></div>
+
+<div id="notes" aria-live="polite"><div class="meta"><span id="n-slide"></span><span id="n-clock">00:00</span></div><div id="n-text"></div></div>
+<div id="auto-bar"></div>
+<nav id="ui" aria-label="Controles de la presentación">
+  <button id="b-prev" aria-label="Diapositiva anterior">←</button>
+  <span id="count">1 / 1</span>
+  <button id="b-next" aria-label="Diapositiva siguiente">→</button>
+  <button id="b-play" aria-label="Pausar o reanudar los vídeos">⏯ vídeos</button>
+  <button id="b-restart" aria-label="Reiniciar los vídeos de esta diapositiva">↺ vídeos</button>
+  <span class="sp"></span>
+  <button id="b-auto" aria-pressed="false">Auto 30 s</button>
+  <button id="b-notes" aria-pressed="false">Notas</button>
+  <button id="b-full">Pantalla completa</button>
+  <button id="b-help" aria-label="Atajos de teclado">?</button>
+</nav>
+
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="help-t"><div>
+  <h2 id="help-t">Atajos</h2>
+  <table>
+    <tr><td><kbd>→</kbd><kbd>Espacio</kbd><kbd>AvPág</kbd></td><td>Siguiente</td></tr>
+    <tr><td><kbd>←</kbd><kbd>RePág</kbd></td><td>Anterior</td></tr>
+    <tr><td><kbd>K</kbd></td><td>Pausar / reanudar los vídeos de la diapositiva</td></tr>
+    <tr><td><kbd>J</kbd><kbd>L</kbd></td><td>Vídeos −5 s / +5 s</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Reiniciar los vídeos</td></tr>
+    <tr><td><kbd>M</kbd></td><td>Silenciar / activar el sonido</td></tr>
+    <tr><td><kbd>A</kbd></td><td>Avance automático cada 30 s</td></tr>
+    <tr><td><kbd>N</kbd></td><td>Notas del orador y cronómetro</td></tr>
+    <tr><td><kbd>T</kbd></td><td>Poner el cronómetro a cero</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Pantalla completa</td></tr>
+  </table>
+  <p style="margin:16px 0 0">Cada vídeo tiene su barra de tiempo: pasa el ratón por encima para moverte por él.</p>
+</div></div>
+
+<script>
+(() => {
+  const NOTES = ["(30 s) Hola, soy Robert. Soy motion designer de producto en Macadam, una startup de Barcelona con una app móvil, y me paso el día animando en Rive. En cinco minutos: qué es la CLI de Rive, cómo la usé para hacer un juego en una semana, y tres cosas de Rive que ya usamos en producción en Macadam. Empiezo por lo básico.", "(30 s) En septiembre Rive sacó la CLI. La escena se escribe como texto, en RML, Rive Markup Language. Le describes a un agente lo que quieres, él escribe el RML y ves la preview actualizándose en vivo. Con push y pull vas y vuelves al editor de siempre. No lo sustituye: el texto para la estructura, el editor para la mano.", "(30 s) No lo probé por un cliente: fue el reto de Halloween de Rive y Contra. Una semana, solo por las tardes, después del trabajo. Hacer un juego entero a mano en ese tiempo era imposible para mí, así que era la excusa perfecta para probar la CLI. Esto es el juego: un héroe que sube una torre infinita esquivando y atacando a los monstruos.", "(30 s) Treinta y cuatro versiones en una semana: mirar, decir “esto no”, y otra vez. Mi regla: la IA en las mates, el motor, el código y la geometría de la torre; yo en la mano, el dibujo, el rig y la animación. Siendo honesto: no gané el reto, y lo rápido no siempre tiene gracia. El timing y el peso siguen siendo trabajo de animador.", "(30 s) Así fue el flujo. Empecé dibujando en Procreate, sin plan. La torre en espiral la hizo el agente en Blender, procedural y matemáticamente correcta. El juego lo construyó la CLI desde código; luego push al editor, y ahí tracé cada línea a mano con los pinceles de Rive, rigueé al personaje y lo animé. Y pull de vuelta al código.", "(30 s) Ahora, tres cosas de Rive dentro de una app de verdad. La primera: data binding. En Macadam, los boosters x2, x4, x6, x10 y los de partners son la misma animación: una zapatilla con alas que lleva el booster de la compra a la activación. La app no anima nada; solo le dice a Rive qué datos enseñar. Un archivo, todas las variantes. Aquí lo veis en el editor: cada booster es una instancia del view model, y al cambiarla cambian el color y el texto. Y como la animación está hecha con un script, hasta el punto final adonde vuela la zapatilla es un dato: lo muevo con data binding y la animación se recalcula sola.", "(30 s) La segunda: eventos. Al comprar un salto de reto, el tren cruza el slide de éxito y, en el frame exacto, Rive lanza un evento. La app lo escucha y hace volar los iconos reales hasta la cabecera. Animación y app van sincronizadas sin contar milisegundos. Igual con el tren que reclama un reto o el avión que te salta una misión entera.", "(30 s) La tercera: scripting. Rive ya permite scripts en Luau y shaders en WGSL, y con la CLI el agente los escribe por mí. Así está hecha la corona de Gold. A la izquierda, en un móvil de verdad: tocas y te conviertes en Gold. A la derecha, con sonido, la corona en 3D, los beneficios y su música. Y el 3D de la corona tiene truco.", "(~25 s) ¿Y la corona en 3D? No la modelé a mano. Partí de una imagen 2D de la corona, se la di a Veo 3, el modelo de vídeo de Google, y con un solo prompt me la hizo girar. A partir de ese vídeo saqué el modelo 3D que veis aquí, que es el que acaba dentro de Rive con los shaders. [Añade en una frase cómo pasaste del vídeo al modelo.] Y la música también tiene truco.", "(30 s) El sonido de la corona: el sintetizador también me lo hizo el agente. Una herramienta a medida, con pistas, un timeline, un teclado y una librería de sonidos de UI, como monedas, pops o whooshes. Ahí compuse la música y los efectos de Gold y los exporté para la app. El agente no solo me ayuda a animar: también me hace las herramientas.", "(30 s) Resumiendo: la IA en las mates, yo en la mano. Si queréis jugar a Infinite Stairs, está en este link. Todo mi trabajo está en abk6.studio y los dibujos en Instagram. Si estáis probando la CLI de Rive o pensáis meter Rive en vuestro producto, escribidme o buscadme luego. Gracias."];
+  const AUTO_MS = 30000;
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const $ = id => document.getElementById(id);
+  let cur = 0, auto = false, autoStart = 0, raf = 0, userGesture = false;
+  let clock0 = Date.now(), muted = false, uiTimer = 0;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s}) translate(-50%, -50%)`;
+  }
+  addEventListener('resize', fit); fit();
+
+  const vids = i => [...slides[i].querySelectorAll('video')];
+
+  function startVideos(i) {
+    vids(i).forEach(v => {
+      v.muted = !(v.dataset.sound === 'on' && userGesture && !muted);
+      try { v.currentTime = 0; } catch (e) {}
+      const p = v.play(); if (p) p.catch(() => {});
+    });
+  }
+  function stopVideos(i) { vids(i).forEach(v => v.pause()); }
+
+  function go(n, fromHash) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === cur && slides[cur].classList.contains('active')) return;
+    stopVideos(cur);
+    slides[cur].classList.remove('active');
+    cur = n;
+    slides[cur].classList.add('active');
+    startVideos(cur);
+    $('count').textContent = `${cur + 1} / ${slides.length}`;
+    $('n-slide').textContent = `Diapositiva ${cur + 1}`;
+    $('n-text').textContent = NOTES[cur] || '';
+    if (!fromHash) history.replaceState(null, '', '#' + (cur + 1));
+    if (auto) autoStart = performance.now();
+    // warm up the next slide's videos
+    if (slides[cur + 1]) vids(cur + 1).forEach(v => { if (v.preload !== 'auto') v.preload = 'auto'; });
+  }
+  const next = () => go(cur + 1), prev = () => go(cur - 1);
+
+  function tick(t) {
+    if (!auto) { $('auto-bar').style.width = 0; return; }
+    const p = Math.min(1, (t - autoStart) / AUTO_MS);
+    $('auto-bar').style.width = (p * 100) + '%';
+    if (p >= 1) { if (cur < slides.length - 1) next(); else setAuto(false); autoStart = t; }
+    raf = requestAnimationFrame(tick);
+  }
+  function setAuto(on) {
+    auto = on; $('b-auto').setAttribute('aria-pressed', on);
+    cancelAnimationFrame(raf);
+    if (on) { autoStart = performance.now(); raf = requestAnimationFrame(tick); } else $('auto-bar').style.width = 0;
+  }
+  function toggleVideos() {
+    const vs = vids(cur); if (!vs.length) return;
+    const anyPlaying = vs.some(v => !v.paused);
+    vs.forEach(v => anyPlaying ? v.pause() : v.play().catch(() => {}));
+  }
+  const seek = d => vids(cur).forEach(v => { v.currentTime = Math.max(0, Math.min((v.duration || 0) - 0.05, v.currentTime + d)); });
+  function toggleMute() {
+    muted = !muted;
+    vids(cur).forEach(v => { if (v.dataset.sound === 'on') v.muted = muted; });
+  }
+  function full() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+  const toggleBody = (cls, btn) => { const on = document.body.classList.toggle(cls); if (btn) $(btn).setAttribute('aria-pressed', on); };
+
+  function gesture() {
+    if (userGesture) return;
+    userGesture = true;
+    vids(cur).forEach(v => { if (v.dataset.sound === 'on' && !muted) { v.muted = false; v.play().catch(() => {}); } });
+  }
+
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    gesture();
+    const k = e.key;
+    if (document.body.classList.contains('help-on') && k !== 'F1') { document.body.classList.remove('help-on'); e.preventDefault(); return; }
+    const map = {
+      ArrowRight: next, ArrowDown: next, PageDown: next, ' ': next, Enter: next,
+      ArrowLeft: prev, ArrowUp: prev, PageUp: prev, Backspace: prev,
+      Home: () => go(0), End: () => go(slides.length - 1),
+      k: toggleVideos, K: toggleVideos, j: () => seek(-5), J: () => seek(-5), l: () => seek(5), L: () => seek(5),
+      r: () => startVideos(cur), R: () => startVideos(cur), m: toggleMute, M: toggleMute,
+      a: () => setAuto(!auto), A: () => setAuto(!auto),
+      n: () => toggleBody('notes-on', 'b-notes'), N: () => toggleBody('notes-on', 'b-notes'),
+      t: () => { clock0 = Date.now(); }, T: () => { clock0 = Date.now(); },
+      f: full, F: full, '?': () => toggleBody('help-on'),
+    };
+    if (map[k]) { e.preventDefault(); map[k](); }
+  });
+
+  // video controls must not move the slides
+  stage.addEventListener('click', e => { gesture(); });
+  // swipe on touch screens
+  let tx = null;
+  stage.addEventListener('touchstart', e => { tx = e.target.closest('video') ? null : e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+  });
+
+  $('b-prev').onclick = prev; $('b-next').onclick = next;
+  $('b-play').onclick = toggleVideos; $('b-restart').onclick = () => startVideos(cur);
+  $('b-auto').onclick = () => setAuto(!auto);
+  $('b-notes').onclick = () => toggleBody('notes-on', 'b-notes');
+  $('b-full').onclick = full; $('b-help').onclick = () => toggleBody('help-on');
+  document.addEventListener('pointerdown', gesture);
+
+  // show the bar on mouse move, hide after 2.5 s
+  addEventListener('mousemove', () => {
+    document.body.classList.add('ui-on'); clearTimeout(uiTimer);
+    uiTimer = setTimeout(() => document.body.classList.remove('ui-on'), 2500);
+  });
+
+  setInterval(() => {
+    const s = Math.floor((Date.now() - clock0) / 1000);
+    $('n-clock').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }, 500);
+
+  vids(0).forEach(v => v.preload = 'auto');
+  slides.forEach((s, i) => { if (i > 1) s.querySelectorAll('video').forEach(v => v.preload = 'metadata'); });
+  const h = parseInt(location.hash.slice(1), 10);
+  cur = 0; slides[0].classList.add('active');
+  const start = (h >= 1 && h <= slides.length) ? h - 1 : 0;
+  slides[0].classList.remove('active'); cur = start; slides[cur].classList.add('active');
+  startVideos(cur);
+  $('count').textContent = `${cur + 1} / ${slides.length}`;
+  $('n-slide').textContent = `Diapositiva ${cur + 1}`;
+  $('n-text').textContent = NOTES[cur] || '';
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1, true); });
+  document.body.classList.add('ui-on'); uiTimer = setTimeout(() => document.body.classList.remove('ui-on'), 3000);
+})();
+</script>
+</body>
+</html>
