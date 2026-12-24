@@ -1,15 +1,11 @@
 /* Extras for casestudy-pol-i-obi.html, on top of post.css */
 
 /* film clips keep their 16:9 frame, nothing cropped */
-.pi-film { position: relative; padding: 18px 40px 0; }
-.pi-film .post-player { aspect-ratio: 16 / 9; max-width: calc((100vh - 150px) * 16 / 9); margin: 0 auto; background: #fff; }
-.pi-film .pi-watch { position: absolute; left: 50%; bottom: 72px; margin: 0; transform: translateX(-50%); z-index: 3; font-family: inherit; white-space: nowrap; cursor: pointer; }
-.pi-film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; z-index: 4; }
-.pi-film .is-playing ~ .pi-watch,
-.pi-film .is-playing .custom-button,
-.pi-film .is-playing .fullscreen-button,
-.pi-film .is-playing .progress-container,
-.pi-film .is-playing .play-pause-overlay { display: none !important; }
+.pi-film { padding: 18px 40px 0; }
+.pi-frame { position: relative; aspect-ratio: 16 / 9; max-width: calc((100vh - 220px) * 16 / 9); margin: 0 auto; border: 2.5px solid #000; background: #fff; overflow: hidden; box-sizing: border-box; }
+.pi-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pi-watch { display: flex; width: fit-content; margin: 18px auto 0; font-family: inherit; white-space: nowrap; cursor: pointer; }
+.pi-watch[hidden] { display: none; }
 .is-step .is-media.pi-wide { aspect-ratio: 16 / 9 !important; background: #fff; }
 .is-step .is-media.pi-square { aspect-ratio: 1 / 1 !important; width: min(100%, 78vh); justify-self: center; background: #fff; }
 .pi-hero { grid-template-columns: minmax(0, 1fr); }
@@ -19,6 +15,10 @@
 /* Obi's faces, straight on the page colour. The PNGs are white inside the ball */
 .pi-obis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: center; }
 .pi-obis img { display: block; width: 100%; height: auto; }
+
+/* Pol's faces, frames of the film */
+.pi-pols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pi-pols img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; border: 2.5px solid #000; box-sizing: border-box; }
 
 /* one face, many moods */
 .pi-moods { position: relative; display: block; width: min(100%, 78vh); aspect-ratio: 1 / 1; justify-self: center; padding: 0; background: #fff; border: 2.5px solid #000; overflow: hidden; cursor: pointer; font: inherit; color: #000; }
@@ -37,8 +37,8 @@
 
 @media (max-width: 768px) {
   .pi-film { padding: 18px 20px 0; }
-  /* under the video on a phone, so it does not cover the title */
-  .pi-film .pi-watch { position: static; display: flex; width: fit-content; transform: none; margin: 16px auto 0; font-size: 22px; min-height: 48px; }
+  .pi-watch { font-size: 22px; min-height: 48px; }
+  .pi-pols { gap: 8px; }
   .pi-obis { gap: 14px; }
   .pi-poses { padding: 28px 20px; }
   .pi-row { flex-wrap: wrap; justify-content: space-evenly; gap: 28px 4%; margin-top: 28px; }
