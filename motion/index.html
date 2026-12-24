@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Private presentation · ABK6</title>
+<link rel="icon" href="../icon_web.png">
+<style>
+@font-face { font-family: 'Helvetica Now Bold'; src: url('../HelveticaNowDisplay-Bold.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Helvetica Now Medium'; src: url('../HelveticaNowDisplay-Medium.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'PP NeueBit'; src: url('../PPNeueBit-Bold.woff2') format('woff2'); font-display: block; }
+:root {
+  --cream: #F5F4E5;
+  --paper: #FBFAF2;
+  --ink: #1C140A;
+  --ink-soft: #4A3F33;
+  --black: #110D08;
+  --orange: #E45515;
+  --orange-ink: #C8460E;
+  --orange-light: #F27A43;
+  --green: #3C6347;
+  --gold: #E6C35E;
+  --muted-dark: #CFCAB5;
+  --light: #F5F4E5;
+  --bold: 'Helvetica Now Bold', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Helvetica Now Medium', 'Helvetica Neue', Arial, sans-serif;
+  --pixel: 'PP NeueBit', 'Courier New', monospace;
+}
+body { font-family: var(--text); color: var(--ink); }
+section { padding: 128px; background: var(--cream); color: var(--ink); font-family: var(--text); box-sizing: border-box; letter-spacing: 0.5px; }
+
+.bg-dark { background: var(--black); color: var(--cream); }
+.bg-green { background: var(--green); color: var(--cream); }
+.bg-orange { background: var(--orange); color: var(--ink); }
+
+/* Headings: Helvetica Now Bold + one word in pixel orange, like the site and the CV */
+.ttl { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 28px; row-gap: 0; }
+.title { font-family: var(--bold); font-size: 100px; line-height: 1; letter-spacing: -3.5px; font-weight: 400; }
+.pxw { font-family: var(--pixel); font-size: 140px; line-height: 0.75; letter-spacing: 0; font-weight: 400; color: var(--orange); }
+.bg-dark .pxw { color: var(--orange-light); }
+.bg-green .pxw { color: var(--gold); }
+.bg-orange .pxw { color: var(--cream); }
+
+/* Pixel label, like the active item in the site menu */
+.eyebrow { align-self: flex-start; font-family: var(--pixel); font-size: 40px; line-height: 1; letter-spacing: 1px; background: var(--ink); color: var(--cream); padding: 4px 16px 8px; }
+.bg-dark .eyebrow { background: var(--cream); color: var(--ink); }
+.bg-green .eyebrow { background: var(--gold); color: var(--ink); }
+
+.lead { font-family: var(--text); font-size: 34px; line-height: 1.3; color: var(--ink-soft); }
+.bg-dark .lead, .bg-green .lead { color: var(--muted-dark); }
+.bg-orange .lead { color: var(--ink); }
+.points { font-size: 30px; line-height: 1.35; color: var(--ink-soft); padding-left: 36px; display: flex; flex-direction: column; gap: 10px; }
+.bg-dark .points, .bg-green .points { color: var(--muted-dark); }
+.tags { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.tag { font-family: var(--text); font-size: 24px; padding: 6px 18px; border: 2.5px solid var(--ink); background: var(--paper); color: var(--ink); }
+.bg-dark .tag, .bg-green .tag { border-color: var(--cream); background: transparent; color: var(--cream); }
+
+/* Shared work slide: copy left, media right */
+.work { display: flex; flex-direction: row; align-items: center; gap: 96px; height: 824px; }
+.copy { width: 720px; display: flex; flex-direction: column; gap: 32px; }
+.media { flex: 1; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 48px; height: 824px; }
+.phone { object-fit: cover; border: 4px solid var(--ink); border-radius: 40px; background: var(--paper); }
+.bg-dark .phone, .bg-green .phone { border-color: var(--cream); }
+.frame { border: 4px solid var(--ink); background: var(--paper); }
+.bg-dark .frame, .bg-green .frame { border-color: var(--cream); }
+.cap { font-family: var(--pixel); font-size: 34px; line-height: 1; text-align: center; color: var(--ink); }
+.bg-dark .cap, .bg-green .cap { color: var(--cream); }
+.stack { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+/* Button-like link, black box with pixel arrow feel */
+.btn { font-family: var(--bold); font-size: 28px; text-align: center; background: var(--ink); color: var(--cream); padding: 16px 0; border: 3px solid var(--ink); }
+.btn a { color: var(--cream); }
+
+/* Cover */
+.cover-copy { position: absolute; left: 128px; top: 88px; width: 1100px; display: flex; flex-direction: column; gap: 28px; }
+.cover-title { font-family: var(--bold); font-size: 168px; line-height: 0.95; letter-spacing: -6px; font-weight: 400; }
+.cover-px { font-family: var(--pixel); font-size: 236px; line-height: 0.7; letter-spacing: 0; color: var(--orange); }
+.cover-sub { font-size: 40px; line-height: 1.25; color: var(--ink-soft); width: 900px; }
+.cover-by { font-family: var(--pixel); font-size: 44px; line-height: 1; color: var(--orange-ink); }
+
+/* Speech bubble from the Infinite Stairs carousel */
+.bubble { position: absolute; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 4px solid #000; border-radius: 50px; background: #FFFFFF; font-family: var(--bold); font-size: 58px; line-height: 1; letter-spacing: -1px; color: var(--ink); }
+
+/* Close */
+.close-wrap { display: flex; flex-direction: column; justify-content: space-between; height: 824px; }
+.how { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.how-card { border-top: 4px solid var(--orange); padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.how-card h3 { font-family: var(--pixel); font-size: 48px; line-height: 1; font-weight: 400; color: var(--ink); }
+.how-card p { font-size: 28px; line-height: 1.35; color: var(--ink-soft); }
+
+/* Motion: text appears at once, media fades in softly */
+.rise { }
+@keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+.pop { animation: fadein 400ms ease-out both; animation-delay: 80ms; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.tilt { transform: rotate(10deg); }
+.pop-tilt { animation: fadein 400ms ease-out both; animation-delay: 80ms; }
+
+
+/* Carousel: each click brings the next illustration (fragments) */
+.carousel { position: relative; width: 600px; height: 672px; }
+.carousel .cslide { position: absolute; left: 0; top: 0; width: 600px; display: flex; flex-direction: column; align-items: center; }
+.carousel .cslide img { width: 600px; height: 600px; border: 4px solid var(--ink); object-fit: cover; background: var(--paper); box-sizing: border-box; }
+.carousel .cname { font-family: var(--pixel); font-size: 40px; line-height: 1; color: var(--cream); background: var(--ink); width: 600px; text-align: center; padding: 10px 0 16px; box-sizing: border-box; }
+.carousel .cslide.fragment { opacity: 0; }
+.carousel .cslide.fragment.visible { opacity: 1; animation: fadein 300ms ease-out both; }
+
+.cthumbs { display: flex; flex-direction: row; gap: 10px; }
+.cthumbs img { width: 72px; height: 72px; border: 3px solid var(--ink); object-fit: cover; }
+.cthumbs img.fragment { opacity: 0.3; }
+.cthumbs img.fragment.visible { opacity: 1; }
+
+/* ---------- player ---------- */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.slide { position: absolute; inset: 0; overflow: hidden; display: none; }
+.slide.active { display: block; }
+.slide * { box-sizing: border-box; }
+.slide p, .slide h1, .slide h2, .slide ul { margin: 0; }
+.slide img, .slide video { display: block; }
+/* fragments switch at once, so a slow or background tab never shows two cards mixed */
+.carousel .cslide.fragment.visible { animation: none; }
+.slide a { text-decoration: none; }
+#ui { position: fixed; inset: auto 0 0 0; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px; box-sizing: border-box; color: #F5F4E5;
+  font: 15px/1 'Helvetica Now Medium', Arial, sans-serif; background: linear-gradient(transparent, rgba(0,0,0,.6)); opacity: 0; transition: opacity .25s; z-index: 10; }
+body.ui-on #ui, #ui:focus-within { opacity: 1; }
+#ui button { all: unset; cursor: pointer; padding: 8px 12px; border: 1.5px solid rgba(245,244,229,.5); border-radius: 6px; background: rgba(17,13,8,.55); }
+#ui button:hover { background: rgba(17,13,8,.85); }
+#ui button:focus-visible { outline: 2px solid #F27A43; }
+#count { font-family: 'PP NeueBit', monospace; font-size: 24px; min-width: 70px; text-align: center; }
+#ui .sp { flex: 1; }
+/* ---------- password ---------- */
+#gate { position: fixed; inset: 0; z-index: 30; overflow: auto; background: #F5F4E5; color: #1C140A; display: flex; padding: 24px; box-sizing: border-box; }
+#gate form { margin: auto; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 18px; }
+#gate img { width: 110px; align-self: flex-start; }
+#gate h1 { margin: 0; font: 400 56px/1 'Helvetica Now Bold', Arial, sans-serif; letter-spacing: -2px; }
+#gate h1 span { font-family: 'PP NeueBit', monospace; font-size: 78px; line-height: .7; letter-spacing: 0; color: #C8460E; }
+#gate label { font-size: 18px; }
+#gate input { font: 20px 'Helvetica Now Medium', Arial, sans-serif; padding: 14px; border: 3px solid #1C140A; border-radius: 0; background: #FBFAF2; color: inherit; width: 100%; box-sizing: border-box; }
+#gate button { font: 20px 'Helvetica Now Bold', Arial, sans-serif; padding: 15px; border: 0; border-radius: 0; background: #1C140A; color: #F5F4E5; cursor: pointer; }
+#gate button:disabled { opacity: .6; }
+#gate :focus-visible { outline: 3px solid #E45515; outline-offset: 2px; }
+#msg { min-height: 24px; margin: 0; font-size: 17px; color: #A83408; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="gate"><form>
+  <img src="../logo_gif_abk6.png" alt="ABK6">
+  <h1>Private <span>presentation</span></h1>
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>
+  <button>Open</button>
+  <p id="msg" role="alert"></p>
+</form></div>
+<div id="viewport"><div id="stage"></div></div>
+<nav id="ui" aria-label="Presentation controls" hidden>
+  <button id="b-prev" aria-label="Previous slide">←</button><span id="count"></span><button id="b-next" aria-label="Next slide">→</button>
+  <button id="b-play">Pause videos</button><span class="sp"></span><button id="b-full">Full screen</button>
+</nav>
+<script>
+(() => {
+  const SALT = 'akaLWWtTuu0Hp2dRduAzPA==', ITER = 600000, $ = id => document.getElementById(id), stage = $('stage');
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let key, types, slides = [], cur = 0, step = 0, paused = false, timer;
+  const urls = new Map();
+
+  async function decrypt(name, k) {
+    const r = await fetch('data/' + name + '.bin');
+    if (!r.ok) throw new Error('network');
+    const buf = new Uint8Array(await r.arrayBuffer());
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, k, buf.subarray(12));
+  }
+  function media(id) {
+    if (!urls.has(id)) {
+      const p = decrypt(id, key).then(b => URL.createObjectURL(new Blob([b], { type: types[id] })));
+      p.catch(() => urls.delete(id));
+      urls.set(id, p);
+    }
+    return urls.get(id);
+  }
+  async function unlock(pw) {
+    const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(SALT), iterations: ITER }, raw, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const deck = JSON.parse(new TextDecoder().decode(await decrypt('deck', k)));
+    key = k; types = deck.types;
+    sessionStorage.setItem('motion-pw', pw);
+    document.title = deck.title;
+    stage.innerHTML = deck.html;
+    slides = [...stage.querySelectorAll('.slide')];
+    $('gate').hidden = true; $('ui').hidden = false;
+    const h = parseInt(location.hash.slice(1), 10);
+    go(h >= 1 && h <= slides.length ? h - 1 : 0);
+    showUI();
+  }
+
+  const vids = i => slides[i] ? [...slides[i].querySelectorAll('video')] : [];
+  function load(i) {
+    if (!slides[i]) return;
+    slides[i].querySelectorAll('[data-m],[data-poster]').forEach(async el => {
+      const { m, poster } = el.dataset;
+      delete el.dataset.m; delete el.dataset.poster;
+      try {
+        if (poster) el.poster = await media(poster);
+        if (m) { el.src = await media(m); if (el.tagName === 'VIDEO' && i === cur) play(el); }
+      } catch (e) { if (m) el.dataset.m = m; if (poster) el.dataset.poster = poster; }
+    });
+  }
+  function play(v) {
+    if (paused) return;
+    v.muted = v.dataset.sound !== 'on';
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  }
+  const frags = () => [...slides[cur].querySelectorAll('.fragment')];
+  const steps = () => Math.max(0, ...frags().map(f => +f.dataset.fragmentIndex));
+  const paint = () => frags().forEach(f => f.classList.toggle('visible', +f.dataset.fragmentIndex <= step));
+  function go(n, last) {
+    vids(cur).forEach(v => v.pause());
+    slides[cur].classList.remove('active');
+    cur = n; slides[cur].classList.add('active');
+    step = last ? steps() : 0; paint();
+    load(cur); load(cur + 1);
+    vids(cur).forEach(v => { if (v.src) { v.currentTime = 0; play(v); } });
+    $('count').textContent = `${cur + 1} / ${slides.length}`;
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function next() { if (step < steps()) { step++; paint(); } else if (cur < slides.length - 1) go(cur + 1); }
+  function prev() { if (step > 0) { step--; paint(); } else if (cur > 0) go(cur - 1, true); }
+  function toggle() {
+    paused = !paused;
+    vids(cur).forEach(v => paused ? v.pause() : play(v));
+    $('b-play').textContent = paused ? 'Play videos' : 'Pause videos';
+  }
+  function full() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+  function showUI() {
+    document.body.classList.add('ui-on'); clearTimeout(timer);
+    timer = setTimeout(() => document.body.classList.remove('ui-on'), 3000);
+  }
+  function fit() { stage.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)}) translate(-50%, -50%)`; }
+  addEventListener('resize', fit); fit();
+
+  const keys = { ArrowRight: next, ArrowDown: next, PageDown: next, ' ': next, Enter: next, ArrowLeft: prev, ArrowUp: prev, PageUp: prev, k: toggle, f: full };
+  addEventListener('keydown', e => {
+    if (!slides.length || e.metaKey || e.ctrlKey || e.altKey) return;
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button, a')) return;
+    const fn = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+    if (fn) { e.preventDefault(); fn(); }
+  });
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n >= 1 && n <= slides.length) go(n - 1); });
+  addEventListener('mousemove', showUI); addEventListener('pointerdown', showUI);
+  let tx = null, swiped = false;
+  stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; swiped = false; }, { passive: true });
+  stage.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) { swiped = true; (d < 0 ? next : prev)(); } });
+  stage.addEventListener('click', e => { if (!swiped && !e.target.closest('a')) next(); swiped = false; });
+  $('b-prev').onclick = prev; $('b-next').onclick = next; $('b-play').onclick = toggle; $('b-full').onclick = full;
+
+  const form = document.querySelector('#gate form'), btn = form.querySelector('button');
+  async function tryOpen(pw, saved) {
+    btn.disabled = true; btn.textContent = 'Opening…'; $('msg').textContent = '';
+    try { await unlock(pw); }
+    catch (e) {
+      sessionStorage.removeItem('motion-pw');
+      if (!saved) $('msg').textContent = e.name === 'OperationError' ? 'That password isn’t right. Try again.' : 'The presentation couldn’t load. Check your connection and try again.';
+      $('pw').select();
+    }
+    btn.disabled = false; btn.textContent = 'Open';
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); tryOpen($('pw').value.trim()); });
+  const saved = sessionStorage.getItem('motion-pw'); if (saved) tryOpen(saved, true);
+})();
+</script>
+</body>
+</html>
