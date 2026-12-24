@@ -1,0 +1,48 @@
+/* Extras for casestudy-pol-i-obi.html, on top of post.css */
+
+/* film clips keep their 16:9 frame, nothing cropped */
+.pi-film { position: relative; padding: 18px 40px 0; }
+.pi-film .post-player { aspect-ratio: 16 / 9; max-width: calc((100vh - 150px) * 16 / 9); margin: 0 auto; background: #fff; }
+.pi-film .pi-watch { position: absolute; left: 50%; bottom: 72px; margin: 0; transform: translateX(-50%); z-index: 3; font-family: inherit; white-space: nowrap; cursor: pointer; }
+.pi-film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; z-index: 4; }
+.pi-film .is-playing ~ .pi-watch,
+.pi-film .is-playing .custom-button,
+.pi-film .is-playing .fullscreen-button,
+.pi-film .is-playing .progress-container,
+.pi-film .is-playing .play-pause-overlay { display: none !important; }
+.is-step .is-media.pi-wide { aspect-ratio: 16 / 9 !important; background: #fff; }
+.is-step .is-media.pi-square { aspect-ratio: 1 / 1 !important; width: min(100%, 78vh); justify-self: center; background: #fff; }
+.pi-hero { grid-template-columns: minmax(0, 1fr); }
+.pi-hero h1 { max-width: 14ch; }
+.pi-hero .is-lede { max-width: 32ch; }
+
+/* Obi's faces, straight on the page colour. The PNGs are white inside the ball */
+.pi-obis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: center; }
+.pi-obis img { display: block; width: 100%; height: auto; }
+
+/* one face, many moods */
+.pi-moods { position: relative; display: block; width: min(100%, 78vh); aspect-ratio: 1 / 1; justify-self: center; padding: 0; background: #fff; border: 2.5px solid #000; overflow: hidden; cursor: pointer; font: inherit; color: #000; }
+.pi-moods img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.pi-moods img.is-on { visibility: visible; }
+.pi-moods .pi-count { position: absolute; left: 16px; top: 10px; font-family: 'PP NeueBit', monospace; font-size: 34px; line-height: 1; letter-spacing: 0; }
+.pi-moods:focus-visible { outline: 4px solid #E45515; outline-offset: 4px; }
+
+/* poses in a row, standing on the same floor */
+.pi-poses { padding: 60px 40px 40px; }
+.pi-poses h2 { margin: 0; font-size: clamp(40px, 6vw, 104px); font-weight: 400; line-height: .98; letter-spacing: -.03em; }
+.pi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 2%; margin-top: 48px; padding-bottom: 6px; border-bottom: 2.5px solid #000; }
+.pi-row img { display: block; min-width: 0; height: auto; }
+
+.pi-credits { margin-top: clamp(48px, 6vw, 96px); }
+
+@media (max-width: 768px) {
+  .pi-film { padding: 18px 20px 0; }
+  /* under the video on a phone, so it does not cover the title */
+  .pi-film .pi-watch { position: static; display: flex; width: fit-content; transform: none; margin: 16px auto 0; font-size: 22px; min-height: 48px; }
+  .pi-obis { gap: 14px; }
+  .pi-poses { padding: 28px 20px; }
+  .pi-row { flex-wrap: wrap; justify-content: space-evenly; gap: 28px 4%; margin-top: 28px; }
+  .pi-row img { width: 29% !important; }
+  .pi-row img:last-child { width: 15% !important; }
+  .pi-row img:nth-child(5) { width: 21% !important; }
+}
